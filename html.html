@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bara AI - Asisten Kecerdasan Buatan Super Pintar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #7209b7;
+            --dark-color: #10002b;
+            --light-color: #f8f9fa;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark-color), var(--secondary-color));
+            color: var(--light-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .ai-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ai-icon {
+            font-size: 3rem;
+            color: var(--success-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(to right, var(--success-color), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+        }
+
+        .bara-text {
+            font-weight: 800;
+            font-size: 4rem;
+            background: linear-gradient(to right, #f72585, #7209b7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 25px rgba(247, 37, 133, 0.4);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #adb5bd;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* AI Status */
+        .ai-status {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 200px;
+            text-align: center;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--success-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .status-icon {
+            font-size: 2rem;
+            color: var(--success-color);
+            margin-bottom: 10px;
+        }
+
+        .status-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--light-color);
+        }
+
+        .status-label {
+            font-size: 0.9rem;
+            color: #adb5bd;
+            margin-top: 5px;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            backdrop-filter: blur(10px);
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .chat-title {
+            font-size: 1.5rem;
+            color: var(--success-color);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: rgba(67, 97, 238, 0.3);
+            border-left: 4px solid var(--primary-color);
+            margin-left: auto;
+        }
+
+        .ai-message {
+            background: rgba(58, 12, 163, 0.3);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            color: #adb5bd;
+        }
+
+        .message-content {
+            line-height: 1.5;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        #chat-input {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: var(--light-color);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        #chat-input:focus {
+            outline: none;
+            border-color: var(--success-color);
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+
+        #send-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        #send-btn:hover {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            transform: scale(1.05);
+        }
+
+        /* AI Capabilities */
+        .capabilities-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .capabilities-title {
+            font-size: 1.5rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .capability-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .capability-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(76, 201, 240, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .capability-icon {
+            font-size: 1.5rem;
+            color: var(--success-color);
+            margin-bottom: 10px;
+        }
+
+        .capability-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .capability-desc {
+            font-size: 0.9rem;
+            color: #adb5bd;
+            line-height: 1.4;
+        }
+
+        /* AI Controls */
+        .ai-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .control-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(76, 201, 240, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .control-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--success-color);
+        }
+
+        .control-title {
+            font-size: 1.3rem;
+            color: var(--success-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(76, 201, 240, 0.3);
+            color: var(--light-color);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .control-btn:hover {
+            background: rgba(67, 97, 238, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--success-color);
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-color);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #adb5bd;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-highlight {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="ai-title">
+                <i class="fas fa-robot ai-icon"></i>
+                <h1><span class="bara-text">BARA</span> AI</h1>
+            </div>
+            <p class="subtitle">
+                Asisten Kecerdasan Buatan Super Pintar yang dapat membantu Anda dalam berbagai tugas, 
+                dari percakapan cerdas hingga analisis data kompleks.
+            </p>
+        </header>
+
+        <!-- AI Status -->
+        <div class="ai-status">
+            <div class="status-card">
+                <i class="fas fa-brain status-icon"></i>
+                <div class="status-value" id="intelligence-level">98%</div>
+                <div class="status-label">TINGKAT KECERDASAN</div>
+            </div>
+            <div class="status-card">
+                <i class="fas fa-bolt status-icon"></i>
+                <div class="status-value" id="processing-speed">12.7T</div>
+                <div class="status-label">OPERASI/DETIK</div>
+            </div>
+            <div class="status-card">
+                <i class="fas fa-database status-icon"></i>
+                <div class="status-value" id="knowledge-base">5.2B</div>
+                <div class="status-label">DATA POINT</div>
+            </div>
+            <div class="status-card">
+                <i class="fas fa-comments status-icon"></i>
+                <div class="status-value" id="conversations">1,247</div>
+                <div class="status-label">PERCAKAPAN</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <i class="fas fa-comment-dots" style="color: #4cc9f0;"></i>
+                    <h2 class="chat-title">Chat dengan Bara AI</h2>
+                </div>
+                
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be added here dynamically -->
+                    <div class="message ai-message">
+                        <div class="message-header">
+                            <span class="message-sender">Bara AI</span>
+                            <span class="message-time">Sekarang</span>
+                        </div>
+                        <div class="message-content">
+                            Halo! Saya Bara AI, asisten kecerdasan buatan super pintar. Saya siap membantu Anda dengan berbagai pertanyaan dan tugas. Apa yang bisa saya bantu hari ini?
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Ketik pesan Anda di sini..." autocomplete="off">
+                    <button id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Capabilities -->
+            <div class="capabilities-container">
+                <h2 class="capabilities-title">
+                    <i class="fas fa-star"></i> Kemampuan Bara AI
+                </h2>
+                <div class="capabilities-grid">
+                    <div class="capability-card">
+                        <i class="fas fa-language capability-icon"></i>
+                        <div class="capability-name">Pemrosesan Bahasa</div>
+                        <div class="capability-desc">Memahami dan menghasilkan teks dalam 50+ bahasa dengan konteks yang tepat.</div>
+                    </div>
+                    <div class="capability-card">
+                        <i class="fas fa-calculator capability-icon"></i>
+                        <div class="capability-name">Analisis Data</div>
+                        <div class="capability-desc">Menganalisis dataset kompleks dan memberikan insight yang berharga.</div>
+                    </div>
+                    <div class="capability-card">
+                        <i class="fas fa-lightbulb capability-icon"></i>
+                        <div class="capability-name">Pemecahan Masalah</div>
+                        <div class="capability-desc">Menyelesaikan masalah logika dan algoritma dengan solusi optimal.</div>
+                    </div>
+                    <div class="capability-card">
+                        <i class="fas fa-code capability-icon"></i>
+                        <div class="capability-name">Pemrograman</div>
+                        <div class="capability-desc">Menulis, debug, dan optimasi kode dalam berbagai bahasa pemrograman.</div>
+                    </div>
+                    <div class="capability-card">
+                        <i class="fas fa-chart-line capability-icon"></i>
+                        <div class="capability-name">Prediksi & Forecasting</div>
+                        <div class="capability-desc">Membuat prediksi berdasarkan data historis dan tren terkini.</div>
+                    </div>
+                    <div class="capability-card">
+                        <i class="fas fa-robot capability-icon"></i>
+                        <div class="capability-name">Machine Learning</div>
+                        <div class="capability-desc">Membangun dan melatih model AI untuk berbagai aplikasi.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Controls -->
+        <div class="ai-controls">
+            <div class="control-card">
+                <h3 class="control-title"><i class="fas fa-cogs"></i> Mode AI</h3>
+                <div class="control-buttons">
+                    <button class="control-btn" id="mode-standard">
+                        <i class="fas fa-user"></i> Mode Standar
+                    </button>
+                    <button class="control-btn" id="mode-creative">
+                        <i class="fas fa-palette"></i> Mode Kreatif
+                    </button>
+                    <button class="control-btn" id="mode-analytical">
+                        <i class="fas fa-chart-bar"></i> Mode Analitis
+                    </button>
+                    <button class="control-btn" id="mode-technical">
+                        <i class="fas fa-microchip"></i> Mode Teknis
+                    </button>
+                </div>
+            </div>
+            
+            <div class="control-card">
+                <h3 class="control-title"><i class="fas fa-tasks"></i> Tugas Cepat</h3>
+                <div class="control-buttons">
+                    <button class="control-btn" id="task-summarize">
+                        <i class="fas fa-file-contract"></i> Ringkas Teks
+                    </button>
+                    <button class="control-btn" id="task-translate">
+                        <i class="fas fa-language"></i> Terjemahkan
+                    </button>
+                    <button class="control-btn" id="task-code">
+                        <i class="fas fa-code"></i> Buat Kode
+                    </button>
+                    <button class="control-btn" id="task-explain">
+                        <i class="fas fa-question-circle"></i> Jelaskan Konsep
+                    </button>
+                </div>
+            </div>
+            
+            <div class="control-card">
+                <h3 class="control-title"><i class="fas fa-sliders-h"></i> Pengaturan</h3>
+                <div class="control-buttons">
+                    <button class="control-btn" id="settings-clear">
+                        <i class="fas fa-trash"></i> Bersihkan Chat
+                    </button>
+                    <button class="control-btn" id="settings-export">
+                        <i class="fas fa-download"></i> Ekspor Percakapan
+                    </button>
+                    <div class="control-btn">
+                        <i class="fas fa-volume-up"></i> Suara AI
+                        <label class="switch" style="margin-left: auto;">
+                            <input type="checkbox" id="voice-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+ 
